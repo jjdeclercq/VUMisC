@@ -1863,8 +1863,10 @@ add_alert <- function(yaml_file = "_alerts.yml", alert_name = NULL) {
   
   cat(paste0(
     "To display this alert in your document, copy and paste the following shortcode into your text editor:\n\n",
+    "::: {.aside}\n",
     "::: {#ale-", new_alert_name, "}\n",
     "{{< alert '", new_alert_name, "' >}}\n",
+    ":::\n",
     ":::"
   ))
 }
