@@ -2496,7 +2496,7 @@ check_data <- function (d, checks, id)
 
 expand_redcap_dictionary <- function(rcon) {
   
-  # ---- Error checking ----#
+  # ---- Error checking 
   if (missing(rcon) || is.null(rcon)) {
     stop("`rcon` must be provided and cannot be NULL.")
   }
@@ -2513,24 +2513,25 @@ expand_redcap_dictionary <- function(rcon) {
     )
   }
   
-  # ---- Pull supporting tables ----#
+  # ---- Pull supporting tables 
   redcap_instruments <- rcon$instruments()
   
   repeating <- rcon$repeatInstrumentEvent() %>%
     dplyr::pull(form_name) %>%
     unique()
   
-  # ---- Build expanded dictionary ----#
+  # ---- Build expanded dictionary 
   expanded_dict <- rcon$metadata() %>%
     dplyr::mutate(no = dplyr::row_number()) %>%
-    dplyr::select(
-      field_name,
-      form = form_name,
-      branching_logic,
-      required_field,
-      field_type,
-      no
-    ) %>%
+    rename(form = form_name) %>% 
+    # dplyr::select(
+    #   field_name,
+    #   form = form_name,
+    #   branching_logic,
+    #   required_field,
+    #   field_type,
+    #   no
+    # ) %>%
     dplyr::mutate(
       repeat_inst = ifelse(form %in% repeating, "Yes", "No")
     ) %>%
